@@ -4,6 +4,10 @@ Personal Telegram client for multi-channel publishing through Prism.
 
 `prism-hubot` is the first concrete client product built on [`aiaiaiai-org/prism-bot`](https://github.com/aiaiaiai-org/prism-bot). It composes shared bot infrastructure instead of reimplementing Telegram transport, Prism Hub authorisation, lifecycle, or publishing behaviour.
 
+## Target Prism boundary (migration plan)
+
+The [canonical Prism ecosystem contract](https://github.com/aiaiaiai-org/prism/blob/master/docs/ecosystem.md) defines Hubot as a peer client, not the Prism control plane or a privileged publisher. Its role is Telegram presentation and client-specific interaction policy, using the shared Prism Bot library locally. Operational user requests and observations enter Signal and reach Hub; Hub alone orchestrates the sibling runtimes and returns results. In the managed-publication path, AIS resolves identity and account grants, Hub brokers an operation-scoped credential envelope only to Publish, and Publish is the outbound provider adapter (Threads first, Telegram migration later). Hubot neither stores publishing credentials nor invokes Publish, AI, Porter, or shared state directly in that target. Its current Whisper use cases, direct Hub contract, speech composition, ephemeral replies, and optional Hub-to-Telegram delivery are transitional boundaries; they are not being replaced by this README change. The existing four-command scope is unchanged.
+
 ## Current client
 
 Prism Hubot is a Whisper bot: **four commands and nothing else**. It extends the public client-composition contract of [`prism-bot`](https://github.com/aiaiaiai-org/prism-bot) and declares all four as *open commands*: nobody needs a Prism Hub identity, and each handler decides from Telegram's own member status what its sender may do.
